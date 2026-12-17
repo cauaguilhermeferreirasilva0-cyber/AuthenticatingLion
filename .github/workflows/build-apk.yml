@@ -26,6 +26,16 @@ jobs:
           test -n "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" "platform-tools" "platforms;android-33" "build-tools;35.0.0"
+      - name: Reuse prepared Android SDK in Buildozer
+        run: |
+          SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$(dirname "$SDK_ROOT")"
+          rm -rf "$SDK_ROOT"
+          ln -s "$ANDROID_HOME" "$SDK_ROOT"
+          if [ ! -e "$ANDROID_HOME/tools/bin/sdkmanager" ]; then
+            mkdir -p "$ANDROID_HOME/tools"
+            ln -s "$ANDROID_HOME/cmdline-tools/latest/bin" "$ANDROID_HOME/tools/bin"
+          fi
       - name: Python dependencies
         run: pip install --upgrade pip "buildozer==1.5.0" "python-for-android==2024.1.21" "cython<3.1" kivy requests
       - name: Build APK

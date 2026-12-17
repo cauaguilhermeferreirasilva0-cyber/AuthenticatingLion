@@ -5,13 +5,9 @@ package.domain = org.authenticatinglion
 source.dir = .
 source.include_exts = py,png,jpg,kv,json,upd,upd-add
 version = 1.0.0
-requirements = python3==3.11.9,kivy,requests
+requirements = hostpython3==3.11.9,python3==3.11.9,kivy,requests
 orientation = portrait
 fullscreen = 0
-
-[buildozer]
-log_level = 2
-warn_on_root = 1
 
 android.api = 33
 android.sdk = 33
@@ -22,3 +18,7 @@ android.accept_sdk_license = True
 android.permissions = INTERNET
 p4a.branch = 2024.1.21
 p4a.commit = HEAD
+
+[buildozer]
+log_level = 2
+warn_on_root = 1

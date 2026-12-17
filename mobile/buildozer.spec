@@ -16,8 +16,6 @@ android.minapi = 23
 android.archs = arm64-v8a
 android.accept_sdk_license = True
 android.permissions = INTERNET
-p4a.branch = 2024.1.21
-p4a.commit = HEAD
 
 [buildozer]
 log_level = 2

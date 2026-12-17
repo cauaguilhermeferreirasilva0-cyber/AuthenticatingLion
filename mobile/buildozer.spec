@@ -5,7 +5,7 @@ package.domain = org.authenticatinglion
 source.dir = .
 source.include_exts = py,png,jpg,kv,json,upd,upd-add
 version = 1.0.0
-requirements = python3,kivy,requests
+requirements = python3==3.11.9,kivy,requests
 orientation = portrait
 fullscreen = 0
 
